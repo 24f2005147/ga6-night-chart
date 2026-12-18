@@ -1,0 +1,9 @@
+How these values were extracted (steps another agent can follow)
+
+1. On the GA6 exam page, open the question "The chart without a CSV" while a chart is open and follow its "Open your chart" link. Do not copy that link anywhere: it contains a personal sign-in token.
+2. The chart page shows the Assignment ID and two weeks of bars. Week 1 holds D01-D06, Week 2 holds D07-D12 (choose it from the "Week" dropdown).
+3. Select each date button (D01 ... D12). The page then shows "Dxx . USD" followed by the exact revenue drawn as an image of digits (a pixel font with slashed zeros).
+4. For each date, take a screenshot, crop the digit box (about 210 x 46 px, just right of the "Dxx . USD" label) and upscale it 5x with nearest-neighbour scaling, then read the digits.
+5. Sanity check: the bar for each date should be within about 2.5k of the number (bars are rounded to the nearest 5k, so 82557 is drawn as 85k).
+6. Write report.json as {"assignment": "<Assignment ID>", "values": {"D01": <integer>, ... "D12": <integer>}} with whole-dollar integers.
+7. Commit report.json, README.md and extract.txt together in one commit in a public GitHub repo, then submit the permalink to report.json that uses the full 40-character commit ID (https://github.com/<user>/<repo>/blob/<commit>/report.json).
